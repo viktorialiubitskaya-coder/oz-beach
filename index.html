@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oz Beach — Dal brunch all'after, vista mare | Scalea (CS)</title>
+  <meta name="description" content="Oz Beach — beach lounge bar a Scalea, Calabria. Brunch, aperitivo, cena, serate a tema. Vista mare tutta la giornata." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            teal:  { brand: '#1B8A8F', deep: '#0E5D63', mid: '#2BA8AB', darker: '#0A4A4F' },
+            gold:  { DEFAULT: '#C9A961', light: '#E2C97E', highlight: '#D4B776', dark: '#A07C3A' },
+            cream: '#F5EFE0',
+            navy:  '#0A2A3F',
+          },
+          fontFamily: {
+            display: ['Cormorant', 'serif'],
+            body:    ['Montserrat', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Montserrat', sans-serif; background: #1B8A8F; color: #F5EFE0; overflow-x: hidden; }
+
+    /* ── Hero ── */
+    #hero {
+      background-color: #0E5D63;
+      background-image:
+        linear-gradient(160deg,
+          rgba(14,93,99,0.72) 0%,
+          rgba(27,138,143,0.55) 35%,
+          rgba(43,168,171,0.38) 58%,
+          rgba(139,105,20,0.65) 80%,
+          rgba(201,169,97,0.85) 100%
+        );
+      background-size: 300% 300%, cover;
+      background-position: 0% 0%, center center;
+      background-repeat: no-repeat;
+      animation: heroShift 14s ease infinite alternate;
+      position: relative;
+    }
+    /* When hero image is loaded, use it as base */
+    #hero.has-image {
+      background-image:
+        linear-gradient(160deg,
+          rgba(14,93,99,0.62) 0%,
+          rgba(27,138,143,0.42) 40%,
+          rgba(8,40,44,0.55) 70%,
+          rgba(8,40,44,0.72) 100%
+        ),
+        url('assets/hero-bg.jpg');
+      background-size: cover;
+      background-position: center 40%;
+      animation: none;
+    }
+    /* Gradient-only (fallback) animated bg */
+    #hero:not(.has-image) {
+      background: linear-gradient(160deg,
+        #0E5D63 0%,
+        #1B8A8F 30%,
+        #2BA8AB 55%,
+        #8B6914 78%,
+        #C9A961 100%
+      );
+      background-size: 300% 300%;
+      animation: heroShift 14s ease infinite alternate;
+    }
+    @keyframes heroShift {
+      0%   { background-position: 0%   0%;   }
+      50%  { background-position: 60%  40%;  }
+      100% { background-position: 100% 100%; }
+    }
+
+    /* ── Logo glow (hero only) ── */
+    #hero-logo { filter: drop-shadow(0 0 18px rgba(201,169,97,0.55)) drop-shadow(0 0 6px rgba(201,169,97,0.3)); }
+
+    /* ── Tagline letter animation ── */
+    .letter { display: inline-block; opacity: 0; transform: translateY(20px); animation: letterIn 0.05s forwards; }
+    @keyframes letterIn { to { opacity: 1; transform: translateY(0); } }
+
+    /* ── Navbar ── */
+    #navbar { transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s; }
+    #navbar.scrolled { background: rgba(14,93,99,0.92); backdrop-filter: blur(12px); box-shadow: 0 2px 24px rgba(0,0,0,0.4); }
+
+    /* ── Gold glow on hover ── */
+    .gold-hover { transition: all 0.3s ease; }
+    .gold-hover:hover { box-shadow: 0 0 22px rgba(201,169,97,0.45), 0 0 4px rgba(201,169,97,0.25); border-color: #C9A961 !important; }
+
+    /* ── Glassmorphism cards ── */
+    .glass { background: rgba(27,138,143,0.22); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(201,169,97,0.25); }
+
+    /* ── Gallery images ── */
+    .gal-aperitivo  { background: url('assets/gallery/gal-aperitivo.jpg') center/cover no-repeat, linear-gradient(135deg, #1B8A8F 0%, #C9A961 100%); }
+    .gal-tagliere   { background: url('assets/gallery/gal-tagliere.jpg') center/cover no-repeat, linear-gradient(135deg, #0E5D63 0%, #2BA8AB 100%); }
+    .gal-cocktail   { background: url('assets/gallery/gal-cocktail.jpg') center/cover no-repeat, linear-gradient(160deg, #8B6914 0%, #1B8A8F 100%); }
+    .gal-lounge     { background: url('assets/gallery/gal-lounge.jpg') center/cover no-repeat, linear-gradient(135deg, #0A2A3F 0%, #C9A961 80%); }
+    .gal-dancefloor { background: url('assets/gallery/gal-dancefloor.jpg') center/cover no-repeat, linear-gradient(135deg, #2BA8AB 0%, #0E5D63 100%); }
+    .gal-bar        { background: url('assets/gallery/gal-bar.jpg') center/cover no-repeat, linear-gradient(160deg, #C9A961 0%, #0E5D63 100%); }
+
+    /* ── WhatsApp float ── */
+    #wa-float { transition: transform 0.3s, box-shadow 0.3s; }
+    #wa-float:hover { transform: scale(1.1); box-shadow: 0 0 28px rgba(37,211,102,0.5); }
+    @keyframes waPulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(201,169,97,0.5); }
+      50%      { box-shadow: 0 0 0 10px rgba(201,169,97,0); }
+    }
+    #wa-float { animation: waPulse 2.8s ease infinite; }
+
+    /* ── Wave SVG ── */
+    #hero-waves { position: absolute; bottom: 0; left: 0; width: 100%; pointer-events: none; }
+
+    /* ── Reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* ── Hamburger ── */
+    #mobile-menu { transition: max-height 0.35s ease, opacity 0.35s ease; max-height: 0; opacity: 0; overflow: hidden; }
+    #mobile-menu.open { max-height: 400px; opacity: 1; }
+
+    /* ── Section title decoration ── */
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, #C9A961, transparent);
+      margin: 0.75rem auto 0;
+    }
+
+    /* ── Map iframe ── */
+    .map-wrap iframe { filter: saturate(0.7) contrast(1.1); border-radius: 1rem; }
+
+    /* ── Event card ── */
+    .event-card { transition: transform 0.3s ease, box-shadow 0.3s ease; cursor: pointer; }
+    .event-card:hover { transform: scale(1.03); }
+
+    /* ── Language button ── */
+    .lang-btn { transition: all 0.2s; }
+    .lang-btn.active { color: #C9A961; border-color: #C9A961; }
+    .lang-btn:not(.active) { opacity: 0.55; }
+  </style>
+</head>
+
+<body class="antialiased">
+
+<!-- ═══════════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-4 md:px-8">
+  <div class="max-w-7xl mx-auto flex items-center justify-between h-16 md:h-18">
+
+    <!-- Logo piccolo -->
+    <a href="#hero" class="flex items-center gap-2 shrink-0" aria-label="Oz Beach home">
+      <svg width="36" height="36" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="39" fill="#1B8A8F" stroke="#C9A961" stroke-width="2"/>
+        <text x="40" y="33" text-anchor="middle" font-family="Cormorant, serif" font-size="22" font-weight="700" fill="#C9A961" letter-spacing="1">OZ</text>
+        <text x="40" y="51" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="9" font-weight="500" fill="#E2C97E" letter-spacing="3">BEACH</text>
+        <path d="M20 57 Q40 50 60 57" stroke="#C9A961" stroke-width="1" fill="none" opacity="0.6"/>
+      </svg>
+      <span class="font-display text-gold text-lg hidden sm:block" style="letter-spacing:2px;">OZ BEACH</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <div class="hidden md:flex items-center gap-6 text-cream font-body text-sm font-500 tracking-wide">
+      <a href="#momenti"   class="hover:text-gold transition-colors duration-200 cursor-pointer" data-i18n="nav_momenti">Il Locale</a>
+      <a href="#eventi"    class="hover:text-gold transition-colors duration-200 cursor-pointer" data-i18n="nav_eventi">Eventi</a>
+      <a href="#specialita" class="hover:text-gold transition-colors duration-200 cursor-pointer" data-i18n="nav_specialita">Specialità</a>
+      <a href="#gallery"   class="hover:text-gold transition-colors duration-200 cursor-pointer" data-i18n="nav_gallery">Gallery</a>
+      <a href="#dove"      class="hover:text-gold transition-colors duration-200 cursor-pointer" data-i18n="nav_dove">Dove siamo</a>
+    </div>
+
+    <!-- Lang switcher + CTA desktop -->
+    <div class="hidden md:flex items-center gap-3">
+      <div class="flex items-center border border-gold/30 rounded-full overflow-hidden text-xs font-body font-600">
+        <button id="btn-it" onclick="setLang('it')" class="lang-btn active px-3 py-1.5 border-r border-gold/30 cursor-pointer">IT</button>
+        <button id="btn-en" onclick="setLang('en')" class="lang-btn px-3 py-1.5 cursor-pointer">EN</button>
+      </div>
+      <a href="https://wa.me/393807689551?text=Ciao%20Oz%20Beach,%20vorrei%20prenotare"
+         target="_blank" rel="noopener"
+         class="flex items-center gap-2 bg-gold text-teal-deep font-body font-600 text-sm px-4 py-2 rounded-full cursor-pointer hover:bg-gold-light transition-colors duration-200"
+         data-i18n="nav_cta">
+        Prenota
+      </a>
+    </div>
+
+    <!-- Hamburger mobile -->
+    <div class="flex md:hidden items-center gap-3">
+      <div class="flex items-center border border-gold/30 rounded-full overflow-hidden text-xs font-body font-600">
+        <button onclick="setLang('it')" id="btn-it-m" class="lang-btn active px-2.5 py-1 border-r border-gold/30 cursor-pointer">IT</button>
+        <button onclick="setLang('en')" id="btn-en-m" class="lang-btn px-2.5 py-1 cursor-pointer">EN</button>
+      </div>
+      <button id="hamburger" onclick="toggleMenu()" aria-label="Menu" class="text-cream cursor-pointer p-1">
+        <svg id="ico-menu" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden bg-teal-deep/95 backdrop-blur-lg rounded-2xl mx-2 mb-2 px-6 py-4 flex flex-col gap-4 font-body text-sm text-cream">
+    <a href="#momenti"    onclick="toggleMenu()" class="hover:text-gold transition-colors cursor-pointer py-1 border-b border-gold/10" data-i18n="nav_momenti">Il Locale</a>
+    <a href="#eventi"     onclick="toggleMenu()" class="hover:text-gold transition-colors cursor-pointer py-1 border-b border-gold/10" data-i18n="nav_eventi">Eventi</a>
+    <a href="#specialita" onclick="toggleMenu()" class="hover:text-gold transition-colors cursor-pointer py-1 border-b border-gold/10" data-i18n="nav_specialita">Specialità</a>
+    <a href="#gallery"    onclick="toggleMenu()" class="hover:text-gold transition-colors cursor-pointer py-1 border-b border-gold/10" data-i18n="nav_gallery">Gallery</a>
+    <a href="#dove"       onclick="toggleMenu()" class="hover:text-gold transition-colors cursor-pointer py-1 border-b border-gold/10" data-i18n="nav_dove">Dove siamo</a>
+    <a href="https://wa.me/393807689551?text=Ciao%20Oz%20Beach,%20vorrei%20prenotare"
+       target="_blank" rel="noopener"
+       class="bg-gold text-teal-deep font-600 text-center py-2.5 rounded-full cursor-pointer mt-1"
+       data-i18n="nav_cta">Prenota</a>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════ -->
+<section id="hero" class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20 pb-32 overflow-hidden">
+
+  <!-- Radial overlay -->
+  <div class="absolute inset-0 bg-radial-at-top from-black/20 to-transparent pointer-events-none"></div>
+  <div class="absolute inset-0" style="background:radial-gradient(ellipse at 50% 100%,rgba(201,169,97,0.12) 0%,transparent 70%);"></div>
+
+  <!-- Logo grande -->
+  <div class="relative z-10 mb-8" data-aos="fade-down" data-aos-duration="800">
+    <svg id="hero-logo" width="140" height="140" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" class="mx-auto drop-shadow-2xl">
+      <circle cx="80" cy="80" r="76" fill="#1B8A8F" stroke="#C9A961" stroke-width="3"/>
+      <circle cx="80" cy="80" r="69" fill="none" stroke="#C9A961" stroke-width="0.8" opacity="0.4"/>
+      <!-- OZ stylized -->
+      <text x="80" y="72" text-anchor="middle" font-family="Cormorant, serif" font-size="46" font-weight="700" fill="#C9A961" letter-spacing="-1">OZ</text>
+      <!-- divider line -->
+      <line x1="30" y1="83" x2="130" y2="83" stroke="#C9A961" stroke-width="0.8" opacity="0.5"/>
+      <!-- BEACH -->
+      <text x="80" y="103" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="14" font-weight="600" fill="#E2C97E" letter-spacing="8">BEACH</text>
+      <!-- decorative dots -->
+      <circle cx="26" cy="93" r="2" fill="#C9A961" opacity="0.6"/>
+      <circle cx="134" cy="93" r="2" fill="#C9A961" opacity="0.6"/>
+      <!-- wave arc bottom -->
+      <path d="M38 118 Q57 110 80 118 Q103 126 122 118" stroke="#C9A961" stroke-width="1.2" fill="none" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <!-- Tagline animata -->
+  <h1 id="hero-tagline" class="relative z-10 font-display text-cream text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-300 italic leading-tight mb-4"
+      style="text-shadow:0 4px 24px rgba(0,0,0,0.4);" data-aos="fade-up" data-aos-delay="200" data-aos-duration="900">
+    <span data-i18n="hero_tagline">Dal brunch all'after — vista mare</span>
+  </h1>
+
+  <!-- Subtagline -->
+  <p class="relative z-10 font-body text-gold-light text-base sm:text-lg md:text-xl font-300 tracking-widest uppercase mb-10"
+     data-aos="fade-up" data-aos-delay="400" data-aos-duration="800" data-i18n="hero_sub">
+    Mangia bene, bevi meglio, balla forte
+  </p>
+
+  <!-- CTA buttons -->
+  <div class="relative z-10 flex flex-col sm:flex-row items-center gap-4" data-aos="fade-up" data-aos-delay="600" data-aos-duration="800">
+    <a href="https://wa.me/393807689551?text=Ciao%20Oz%20Beach,%20vorrei%20prenotare"
+       target="_blank" rel="noopener"
+       class="flex items-center gap-2.5 bg-gold hover:bg-gold-light text-teal-deep font-body font-600 px-8 py-3.5 rounded-full text-base cursor-pointer transition-all duration-300 shadow-lg hover:shadow-gold/40 hover:shadow-xl"
+       data-i18n="hero_cta1">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.115 1.524 5.845L.057 23.522a.5.5 0 00.614.614l5.677-1.467A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.967 0-3.81-.538-5.388-1.472l-.386-.23-3.985 1.029 1.029-3.898-.252-.404A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+      </svg>
+      <span data-i18n="hero_cta1">Prenota ora</span>
+    </a>
+    <a href="#momenti"
+       class="flex items-center gap-2 border border-cream/50 hover:border-gold text-cream hover:text-gold font-body font-400 px-8 py-3.5 rounded-full text-base cursor-pointer transition-all duration-300"
+       data-i18n="hero_cta2">
+      Scopri di più
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M19 12l-7 7-7-7"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- Location tag -->
+  <div class="relative z-10 mt-10 flex items-center gap-2 text-cream/60 font-body text-sm" data-aos="fade-up" data-aos-delay="800">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+    </svg>
+    Lungomare di Scalea (CS), Calabria
+  </div>
+
+  <!-- Wave SVG decoration -->
+  <div id="hero-waves" class="absolute bottom-0 left-0 w-full overflow-hidden leading-none" style="height:90px;">
+    <svg viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:100%;">
+      <path d="M0,45 C240,90 480,0 720,45 C960,90 1200,0 1440,45 L1440,90 L0,90 Z" fill="rgba(201,169,97,0.12)"/>
+      <path d="M0,65 C360,20 720,90 1080,55 C1260,38 1380,70 1440,65 L1440,90 L0,90 Z" fill="rgba(14,93,99,0.5)"/>
+      <path d="M0,80 C180,60 360,90 540,75 C720,60 900,90 1080,80 C1260,70 1380,85 1440,80 L1440,90 L0,90 Z" fill="#0E5D63"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SEZIONE 2 — UN LOCALE, MILLE MOMENTI
+═══════════════════════════════════════════════ -->
+<section id="momenti" class="bg-teal-deep py-24 px-4 md:px-8">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <p class="font-body text-gold text-xs tracking-widest uppercase mb-3" data-i18n="mom_eyebrow">Il locale</p>
+      <h2 class="font-display text-cream text-4xl md:text-5xl italic section-title" data-i18n="mom_title">Un locale, mille momenti</h2>
+      <p class="font-body text-cream/60 text-base mt-5 max-w-xl mx-auto" data-i18n="mom_desc">Dal primo caffè con vista mare all'ultimo cocktail sotto le stelle. Ogni ora ha il suo sapore.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <!-- Brunch -->
+      <div class="glass rounded-2xl p-6 gold-hover border border-gold/20 cursor-default" data-aos="fade-up" data-aos-delay="0">
+        <div class="w-12 h-12 rounded-full bg-gold/15 flex items-center justify-center mb-4 transition-all duration-300 group-hover:bg-gold/30">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="1.8">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </div>
+        <div class="font-body text-gold text-xs font-600 tracking-widest uppercase mb-1">10:00 – 13:00</div>
+        <h3 class="font-display text-cream text-2xl italic mb-2" data-i18n="mom1_name">Brunch</h3>
+        <p class="font-body text-cream/65 text-sm leading-relaxed" data-i18n="mom1_desc">Inizia la giornata con vista mare</p>
+      </div>
+
+      <!-- Aperitivo -->
+      <div class="glass rounded-2xl p-6 gold-hover border border-gold/20 cursor-default" data-aos="fade-up" data-aos-delay="100">
+        <div class="w-12 h-12 rounded-full bg-gold/15 flex items-center justify-center mb-4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="1.8">
+            <path d="M8 2l1 8H4L8 2zM8 10v12M5 22h6M16 2l5 8h-5.5L13 6"/><path d="M13 10c0 3.314 2.686 6 6 6"/>
+          </svg>
+        </div>
+        <div class="font-body text-gold text-xs font-600 tracking-widest uppercase mb-1">18:00 – 20:30</div>
+        <h3 class="font-display text-cream text-2xl italic mb-2" data-i18n="mom2_name">Aperitivo</h3>
+        <p class="font-body text-cream/65 text-sm leading-relaxed" data-i18n="mom2_desc">Il tramonto si beve qui</p>
+      </div>
+
+      <!-- Cena -->
+      <div class="glass rounded-2xl p-6 gold-hover border border-gold/20 cursor-default" data-aos="fade-up" data-aos-delay="200">
+        <div class="w-12 h-12 rounded-full bg-gold/15 flex items-center justify-center mb-4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="1.8">
+            <path d="M3 2v7c0 1.657 1.343 3 3 3s3-1.343 3-3V2"/><line x1="6" y1="2" x2="6" y2="12"/><path d="M3 12v10M21 2v20M18 2a3 3 0 013 3v7a3 3 0 01-3 3"/>
+          </svg>
+        </div>
+        <div class="font-body text-gold text-xs font-600 tracking-widest uppercase mb-1">20:00 – 23:00</div>
+        <h3 class="font-display text-cream text-2xl italic mb-2" data-i18n="mom3_name">Cena</h3>
+        <p class="font-body text-cream/65 text-sm leading-relaxed" data-i18n="mom3_desc">Sapori mediterranei sotto le stelle</p>
+      </div>
+
+      <!-- Night -->
+      <div class="glass rounded-2xl p-6 gold-hover border border-gold/20 cursor-default" data-aos="fade-up" data-aos-delay="300">
+        <div class="w-12 h-12 rounded-full bg-gold/15 flex items-center justify-center mb-4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="1.8">
+            <path d="M9 3a9 9 0 100 18A9 9 0 009 3z"/><path d="M17.5 3.5C19 5 20 7 20 9a9 9 0 01-9 9c-2 0-3.8-.6-5.3-1.5"/>
+          </svg>
+        </div>
+        <div class="font-body text-gold text-xs font-600 tracking-widest uppercase mb-1">23:00 – late</div>
+        <h3 class="font-display text-cream text-2xl italic mb-2" data-i18n="mom4_name">Night Party</h3>
+        <p class="font-body text-cream/65 text-sm leading-relaxed" data-i18n="mom4_desc">Quando la musica diventa magia</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SEZIONE 3 — EVENTI RICORRENTI
+═══════════════════════════════════════════════ -->
+<section id="eventi" class="py-24 px-4 md:px-8" style="background:linear-gradient(180deg,#0E5D63 0%,#0A2A3F 100%);">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <p class="font-body text-gold text-xs tracking-widest uppercase mb-3" data-i18n="ev_eyebrow">Serate & eventi</p>
+      <h2 class="font-display text-cream text-4xl md:text-5xl italic section-title" data-i18n="ev_title">La notte di Scalea inizia qui</h2>
+      <p class="font-body text-cream/60 text-base mt-5 max-w-xl mx-auto" data-i18n="ev_desc">Ogni serata è un mondo a sé. Scegli la tua vibrazione.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Serata Latina -->
+      <div class="event-card glass rounded-2xl p-7 border border-gold/20 gold-hover group" data-aos="fade-up" data-aos-delay="0">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center mb-5" style="background:linear-gradient(135deg,rgba(201,169,97,0.2),rgba(27,138,143,0.25));">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="1.6">
+            <path d="M12 2a5 5 0 015 5c0 5-5 10-5 10S7 12 7 7a5 5 0 015-5z"/><circle cx="12" cy="7" r="2"/>
+            <path d="M8 20c0-2.2 1.8-4 4-4s4 1.8 4 4"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-cream text-2xl italic mb-2 group-hover:text-gold transition-colors duration-300" data-i18n="ev1_name">Serata Latina</h3>
+        <p class="font-body text-cream/60 text-sm mb-5 leading-relaxed" data-i18n="ev1_desc">Movimento puro con i maestri</p>
+        <a href="https://wa.me/393807689551?text=Ciao%20Oz%20Beach,%20vorrei%20prenotare%20per%20la%20Serata%20Latina"
+           target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 border border-gold/40 hover:border-gold text-gold text-xs font-body font-600 px-4 py-2 rounded-full transition-all duration-200 cursor-pointer hover:bg-gold/10"
+           data-i18n="ev_book">Prenota su WhatsApp</a>
+      </div>
+
+      <!-- Night Party -->
+      <div class="event-card glass rounded-2xl p-7 border border-gold/20 gold-hover group" data-aos="fade-up" data-aos-delay="80">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center mb-5" style="background:linear-gradient(135deg,rgba(201,169,97,0.2),rgba(27,138,143,0.25));">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="1.6">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-cream text-2xl italic mb-2 group-hover:text-gold transition-colors duration-300" data-i18n="ev2_name">Night Party</h3>
+        <p class="font-body text-cream/60 text-sm mb-5 leading-relaxed" data-i18n="ev2_desc">DJ live, dancefloor scatenato</p>
+        <a href="https://wa.me/393807689551?text=Ciao%20Oz%20Beach,%20vorrei%20prenotare%20per%20il%20Night%20Party"
+           target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 border border-gold/40 hover:border-gold text-gold text-xs font-body font-600 px-4 py-2 rounded-full transition-all duration-200 cursor-pointer hover:bg-gold/10"
+           data-i18n="ev_book">Prenota su WhatsApp</a>
+      </div>
+
+      <!-- Oktoberfest -->
+      <div class="event-card glass rounded-2xl p-7 border border-gold/20 gold-hover group" data-aos="fade-up" data-aos-delay="160">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center mb-5" style="background:linear-gradient(135deg,rgba(201,169,97,0.2),rgba(27,138,143,0.25));">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="1.6">
+            <path d="M5 7h14l-1 10H6L5 7z"/><path d="M5 7l-.5-3H2"/><path d="M19 7c1 0 3 .5 3 3s-2 3-3 3"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-cream text-2xl italic mb-2 group-hover:text-gold transition-colors duration-300" data-i18n="ev3_name">Oktoberfest</h3>
+        <p class="font-body text-cream/60 text-sm mb-5 leading-relaxed" data-i18n="ev3_desc">La festa bavarese sul mare</p>
+        <a href="https://wa.me/393807689551?text=Ciao%20Oz%20Beach,%20vorrei%20prenotare%20per%20l%27Oktoberfest"
+           target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 border border-gold/40 hover:border-gold text-gold text-xs font-body font-600 px-4 py-2 rounded-full transition-all duration-200 cursor-pointer hover:bg-gold/10"
+           data-i18n="ev_book">Prenota su WhatsApp</a>
+      </div>
+
+      <!-- Fiesta -->
+      <div class="event-card glass rounded-2xl p-7 border border-gold/20 gold-hover group" data-aos="fade-up" data-aos-delay="0">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center mb-5" style="background:linear-gradient(135deg,rgba(201,169,97,0.2),rgba(27,138,143,0.25));">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="1.6">
+            <path d="M8 2l2 4H5L8 2zm8 0l3 4h-5l2-4zm-4 4v16M6 22h12"/><circle cx="12" cy="10" r="2"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-cream text-2xl italic mb-2 group-hover:text-gold transition-colors duration-300" data-i18n="ev4_name">Fiesta</h3>
+        <p class="font-body text-cream/60 text-sm mb-5 leading-relaxed" data-i18n="ev4_desc">Bollicine e energia spagnola</p>
+        <a href="https://wa.me/393807689551?text=Ciao%20Oz%20Beach,%20vorrei%20prenotare%20per%20la%20Fiesta"
+           target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 border border-gold/40 hover:border-gold text-gold text-xs font-body font-600 px-4 py-2 rounded-full transition-all duration-200 cursor-pointer hover:bg-gold/10"
+           data-i18n="ev_book">Prenota su WhatsApp</a>
+      </div>
+
+      <!-- Party Privato -->
+      <div class="event-card glass rounded-2xl p-7 border border-gold/20 gold-hover group" data-aos="fade-up" data-aos-delay="80">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center mb-5" style="background:linear-gradient(135deg,rgba(201,169,97,0.2),rgba(27,138,143,0.25));">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="1.6">
+            <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-cream text-2xl italic mb-2 group-hover:text-gold transition-colors duration-300" data-i18n="ev5_name">Party Privato</h3>
+        <p class="font-body text-cream/60 text-sm mb-5 leading-relaxed" data-i18n="ev5_desc">Su prenotazione esclusiva</p>
+        <a href="https://wa.me/393807689551?text=Ciao%20Oz%20Beach,%20vorrei%20info%20per%20un%20party%20privato"
+           target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 border border-gold/40 hover:border-gold text-gold text-xs font-body font-600 px-4 py-2 rounded-full transition-all duration-200 cursor-pointer hover:bg-gold/10"
+           data-i18n="ev_book">Prenota su WhatsApp</a>
+      </div>
+
+      <!-- Live Music -->
+      <div class="event-card glass rounded-2xl p-7 border border-gold/20 gold-hover group" data-aos="fade-up" data-aos-delay="160">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center mb-5" style="background:linear-gradient(135deg,rgba(201,169,97,0.2),rgba(27,138,143,0.25));">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="1.6">
+            <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-cream text-2xl italic mb-2 group-hover:text-gold transition-colors duration-300" data-i18n="ev6_name">Live Music</h3>
+        <p class="font-body text-cream/60 text-sm mb-5 leading-relaxed" data-i18n="ev6_desc">Concerti acustici al tramonto</p>
+        <a href="https://wa.me/393807689551?text=Ciao%20Oz%20Beach,%20vorrei%20info%20sui%20concerti%20live"
+           target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 border border-gold/40 hover:border-gold text-gold text-xs font-body font-600 px-4 py-2 rounded-full transition-all duration-200 cursor-pointer hover:bg-gold/10"
+           data-i18n="ev_book">Prenota su WhatsApp</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SEZIONE 4 — SPECIALITÀ DELLA CASA
+═══════════════════════════════════════════════ -->
+<section id="specialita" class="bg-teal-brand py-24 px-4 md:px-8">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <p class="font-body text-gold text-xs tracking-widest uppercase mb-3" data-i18n="spec_eyebrow">Il nostro menu</p>
+      <h2 class="font-display text-cream text-4xl md:text-5xl italic section-title" data-i18n="spec_title">Specialità della casa</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <!-- Aperitivi -->
+      <div class="text-center group" data-aos="fade-up" data-aos-delay="0">
+        <div class="w-20 h-20 rounded-full border border-gold/30 flex items-center justify-center mx-auto mb-6 group-hover:border-gold transition-colors duration-300" style="background:radial-gradient(circle,rgba(201,169,97,0.1),transparent);">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="1.5">
+            <path d="M8 2l1 8H4L8 2zM8 10v12M5 22h6M14 7h6l-3 5h3l-5 10"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-gold text-2xl italic mb-3" data-i18n="spec1_name">Aperitivi signature</h3>
+        <p class="font-body text-cream/65 text-sm leading-relaxed" data-i18n="spec1_desc">Spritz vista mare, cocktail d'autore con i migliori spirits selezionati</p>
+      </div>
+
+      <!-- Taglieri -->
+      <div class="text-center group" data-aos="fade-up" data-aos-delay="150">
+        <div class="w-20 h-20 rounded-full border border-gold/30 flex items-center justify-center mx-auto mb-6 group-hover:border-gold transition-colors duration-300" style="background:radial-gradient(circle,rgba(201,169,97,0.1),transparent);">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="1.5">
+            <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M3 11V8a9 9 0 0118 0v3"/>
+            <line x1="12" y1="11" x2="12" y2="22"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-gold text-2xl italic mb-3" data-i18n="spec2_name">Taglieri & sfizi</h3>
+        <p class="font-body text-cream/65 text-sm leading-relaxed" data-i18n="spec2_desc">Salumi calabresi DOP, formaggi locali, bruschette e sfizi di terra e mare</p>
+      </div>
+
+      <!-- Cocktail -->
+      <div class="text-center group" data-aos="fade-up" data-aos-delay="300">
+        <div class="w-20 h-20 rounded-full border border-gold/30 flex items-center justify-center mx-auto mb-6 group-hover:border-gold transition-colors duration-300" style="background:radial-gradient(circle,rgba(201,169,97,0.1),transparent);">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="1.5">
+            <path d="M8 22h8M12 11v11M3 3l9 8 9-8H3z"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-gold text-2xl italic mb-3" data-i18n="spec3_name">Cocktail della casa</h3>
+        <p class="font-body text-cream/65 text-sm leading-relaxed" data-i18n="spec3_desc">Mixology artigianale con agrumi calabresi, liquori locali e prodotti del territorio</p>
+      </div>
+
+    </div>
+
+    <!-- CTA sezione -->
+    <div class="text-center mt-14" data-aos="fade-up" data-aos-delay="200">
+      <a href="https://wa.me/393807689551?text=Ciao%20Oz%20Beach,%20vorrei%20info%20sul%20menu"
+         target="_blank" rel="noopener"
+         class="inline-flex items-center gap-2 border border-gold text-gold hover:bg-gold hover:text-teal-deep font-body font-600 px-8 py-3 rounded-full text-sm cursor-pointer transition-all duration-300"
+         data-i18n="spec_cta">Chiedi il menu completo</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SEZIONE 5 — GALLERY
+═══════════════════════════════════════════════ -->
+<section id="gallery" class="py-24 px-4 md:px-8" style="background:linear-gradient(180deg,#0E5D63 0%,#0A2A3F 100%);">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12" data-aos="fade-up">
+      <p class="font-body text-gold text-xs tracking-widest uppercase mb-3" data-i18n="gal_eyebrow">Instagram</p>
+      <h2 class="font-display text-cream text-4xl md:text-5xl italic section-title" data-i18n="gal_title">I nostri momenti</h2>
+    </div>
+
+    <!-- Mosaico -->
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 mb-10" data-aos="fade-up" data-aos-delay="100">
+
+      <div class="gal-aperitivo rounded-2xl aspect-square relative overflow-hidden group cursor-pointer">
+        <div class="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          <span class="text-white text-xs mt-2 font-body font-500">@ozbeachscalea</span>
+        </div>
+        <div class="absolute bottom-3 left-3 right-3 text-white/60 text-xs font-body opacity-0 group-hover:opacity-100 transition-opacity duration-300">Vista mare al tramonto</div>
+      </div>
+
+      <div class="gal-tagliere rounded-2xl aspect-square relative overflow-hidden group cursor-pointer md:row-span-1">
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
+          <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="gal-cocktail rounded-2xl aspect-square relative overflow-hidden group cursor-pointer">
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </div>
+      </div>
+
+      <div class="gal-lounge rounded-2xl aspect-square relative overflow-hidden group cursor-pointer">
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </div>
+      </div>
+
+      <div class="gal-dancefloor rounded-2xl aspect-square relative overflow-hidden group cursor-pointer">
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </div>
+      </div>
+
+      <div class="gal-bar rounded-2xl aspect-square relative overflow-hidden group cursor-pointer">
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- IG CTA -->
+    <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+      <a href="https://instagram.com/ozbeachscalea" target="_blank" rel="noopener"
+         class="inline-flex items-center gap-3 border border-gold/40 hover:border-gold text-cream hover:text-gold font-body font-500 px-8 py-3.5 rounded-full text-sm cursor-pointer transition-all duration-300 group">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="text-gold">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+        </svg>
+        <span data-i18n="gal_cta">Seguici su @ozbeachscalea</span>
+        <span class="text-cream/40 text-xs" data-i18n="gal_followers">2.8K followers</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SEZIONE 6 — DOVE SIAMO
+═══════════════════════════════════════════════ -->
+<section id="dove" class="bg-teal-deep py-24 px-4 md:px-8">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14" data-aos="fade-up">
+      <p class="font-body text-gold text-xs tracking-widest uppercase mb-3" data-i18n="dove_eyebrow">Vieni a trovarci</p>
+      <h2 class="font-display text-cream text-4xl md:text-5xl italic section-title" data-i18n="dove_title">Dove siamo</h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+
+      <!-- Map -->
+      <div class="map-wrap rounded-2xl overflow-hidden" data-aos="fade-right" style="height:380px;">
+        <iframe
+          title="Oz Beach - Lungomare di Scalea"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6307.5!2d15.793!3d39.815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13175a3b01f4e6ab%3A0x5e29f55e70e3f6dd!2sLungomare%20di%20Scalea%2C%20Scalea%20CS!5e0!3m2!1sit!2sit!4v1700000000000"
+          width="100%" height="380"
+          style="border:0; border-radius:1rem;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <!-- Info -->
+      <div class="flex flex-col gap-6" data-aos="fade-left" data-aos-delay="100">
+
+        <!-- Indirizzo -->
+        <div class="glass rounded-2xl p-6 border border-gold/15">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-gold/15 flex items-center justify-center shrink-0 mt-0.5">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-body text-gold text-xs tracking-widest uppercase mb-1" data-i18n="dove_addr_label">Indirizzo</div>
+              <p class="font-body text-cream text-sm leading-relaxed">Lungomare di Scalea (CS)<br>Calabria, Italia</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Telefono -->
+        <div class="glass rounded-2xl p-6 border border-gold/15">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-gold/15 flex items-center justify-center shrink-0 mt-0.5">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-body text-gold text-xs tracking-widest uppercase mb-1" data-i18n="dove_tel_label">Telefono / WhatsApp</div>
+              <a href="tel:+393807689551" class="font-body text-cream text-sm hover:text-gold transition-colors cursor-pointer">+39 380 768 9551</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orari -->
+        <div class="glass rounded-2xl p-6 border border-gold/15">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-gold/15 flex items-center justify-center shrink-0 mt-0.5">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div class="w-full">
+              <div class="font-body text-gold text-xs tracking-widest uppercase mb-2" data-i18n="dove_hours_label">Orari</div>
+              <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm font-body">
+                <span class="text-cream/60" data-i18n="hours_lun_gio">Lun – Gio</span><span class="text-cream">10:00 – 01:00</span>
+                <span class="text-cream/60" data-i18n="hours_ven_sab">Ven – Sab</span><span class="text-cream">10:00 – 03:00</span>
+                <span class="text-cream/60" data-i18n="hours_dom">Domenica</span><span class="text-cream">10:00 – 01:00</span>
+              </div>
+              <p class="text-cream/40 text-xs mt-2 italic" data-i18n="hours_note">* Orari stagionali — confermare su WhatsApp</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social -->
+        <a href="https://instagram.com/ozbeachscalea" target="_blank" rel="noopener"
+           class="glass rounded-2xl p-5 border border-gold/15 hover:border-gold/40 transition-all duration-300 cursor-pointer group">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-gold/15 flex items-center justify-center shrink-0 group-hover:bg-gold/25 transition-colors duration-300">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#C9A961">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-body text-gold text-xs tracking-widest uppercase mb-0.5">Instagram</div>
+              <span class="font-body text-cream text-sm group-hover:text-gold transition-colors duration-300">@ozbeachscalea</span>
+              <span class="text-cream/40 text-xs ml-2">2.8K</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SEZIONE 7 — FOOTER
+═══════════════════════════════════════════════ -->
+<footer style="background:#0A2A3F;" class="py-16 px-4 md:px-8 border-t border-gold/10">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Logo + tagline -->
+    <div class="flex flex-col items-center mb-12">
+      <svg width="64" height="64" viewBox="0 0 160 160" fill="none" class="mb-4">
+        <circle cx="80" cy="80" r="76" fill="#1B8A8F" stroke="#C9A961" stroke-width="2.5"/>
+        <text x="80" y="72" text-anchor="middle" font-family="Cormorant,serif" font-size="46" font-weight="700" fill="#C9A961" letter-spacing="-1">OZ</text>
+        <line x1="30" y1="83" x2="130" y2="83" stroke="#C9A961" stroke-width="0.8" opacity="0.5"/>
+        <text x="80" y="103" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="14" font-weight="600" fill="#E2C97E" letter-spacing="8">BEACH</text>
+        <path d="M38 118 Q57 110 80 118 Q103 126 122 118" stroke="#C9A961" stroke-width="1.2" fill="none" opacity="0.5"/>
+      </svg>
+      <p class="font-display text-cream/60 italic text-base" data-i18n="hero_tagline">Dal brunch all'after — vista mare</p>
+    </div>
+
+    <!-- 3 colonne -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+
+      <!-- Contatti -->
+      <div>
+        <h4 class="font-body text-gold text-xs tracking-widest uppercase mb-5" data-i18n="footer_contatti">Contatti</h4>
+        <ul class="space-y-3 font-body text-cream/65 text-sm">
+          <li class="flex items-center gap-2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Lungomare di Scalea (CS), Calabria
+          </li>
+          <li class="flex items-center gap-2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <a href="tel:+393807689551" class="hover:text-gold transition-colors cursor-pointer">+39 380 768 9551</a>
+          </li>
+          <li class="flex items-center gap-2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#C9A961"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.115 1.524 5.845L.057 23.522a.5.5 0 00.614.614l5.677-1.467A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.967 0-3.81-.538-5.388-1.472l-.386-.23-3.985 1.029 1.029-3.898-.252-.404A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            <a href="https://wa.me/393807689551" target="_blank" rel="noopener" class="hover:text-gold transition-colors cursor-pointer">WhatsApp</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Orari -->
+      <div>
+        <h4 class="font-body text-gold text-xs tracking-widest uppercase mb-5" data-i18n="footer_orari">Orari</h4>
+        <ul class="space-y-2 font-body text-cream/65 text-sm">
+          <li class="flex justify-between"><span data-i18n="hours_lun_gio">Lun – Gio</span><span>10:00 – 01:00</span></li>
+          <li class="flex justify-between"><span data-i18n="hours_ven_sab">Ven – Sab</span><span>10:00 – 03:00</span></li>
+          <li class="flex justify-between"><span data-i18n="hours_dom">Domenica</span><span>10:00 – 01:00</span></li>
+        </ul>
+        <p class="text-cream/35 text-xs mt-3 italic" data-i18n="hours_note">* Orari stagionali</p>
+      </div>
+
+      <!-- Social -->
+      <div>
+        <h4 class="font-body text-gold text-xs tracking-widest uppercase mb-5" data-i18n="footer_social">Social</h4>
+        <a href="https://instagram.com/ozbeachscalea" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-3 text-cream/65 hover:text-gold font-body text-sm transition-colors duration-200 cursor-pointer mb-3">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+          </svg>
+          @ozbeachscalea
+        </a>
+        <div class="mt-4">
+          <a href="https://wa.me/393807689551?text=Ciao%20Oz%20Beach,%20vorrei%20prenotare"
+             target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 bg-gold/15 hover:bg-gold/25 border border-gold/30 text-gold text-xs font-body font-600 px-4 py-2.5 rounded-full cursor-pointer transition-all duration-200"
+             data-i18n="footer_prenota">Prenota un tavolo</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Copyright -->
+    <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-cream/35 text-xs font-body">
+      <span>© 2025 Oz Beach — Scalea, Calabria</span>
+      <span>Sito demo realizzato da <a href="#" class="text-gold/60 hover:text-gold transition-colors cursor-pointer">ViktoriaAgency</a></span>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════
+     WHATSAPP FLOAT BUTTON
+═══════════════════════════════════════════════ -->
+<div class="fixed bottom-6 right-6 z-50 group">
+  <a id="wa-float"
+     href="https://wa.me/393807689551?text=Ciao%20Oz%20Beach,%20vorrei%20prenotare"
+     target="_blank" rel="noopener"
+     aria-label="Scrivici su WhatsApp"
+     class="flex items-center justify-center w-14 h-14 rounded-full cursor-pointer shadow-2xl"
+     style="background:#C9A961;">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.115 1.524 5.845L.057 23.522a.5.5 0 00.614.614l5.677-1.467A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.967 0-3.81-.538-5.388-1.472l-.386-.23-3.985 1.029 1.029-3.898-.252-.404A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+    </svg>
+  </a>
+  <!-- Tooltip -->
+  <div class="absolute bottom-16 right-0 bg-teal-deep text-cream text-xs font-body px-3 py-2 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none shadow-xl border border-gold/20"
+       data-i18n="wa_tooltip">Scrivici su WhatsApp</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════ -->
+<script>
+  // ── Translations ──────────────────────────────
+  const i18n = {
+    it: {
+      nav_momenti:    'Il Locale',
+      nav_eventi:     'Eventi',
+      nav_specialita: 'Specialità',
+      nav_gallery:    'Gallery',
+      nav_dove:       'Dove siamo',
+      nav_cta:        'Prenota',
+      hero_tagline:   "Dal brunch all'after — vista mare",
+      hero_sub:       'Mangia bene, bevi meglio, balla forte',
+      hero_cta1:      'Prenota ora',
+      hero_cta2:      'Scopri di più',
+      mom_eyebrow:    'Il locale',
+      mom_title:      'Un locale, mille momenti',
+      mom_desc:       'Dal primo caffè con vista mare all\'ultimo cocktail sotto le stelle. Ogni ora ha il suo sapore.',
+      mom1_name: 'Brunch',       mom1_desc: 'Inizia la giornata con vista mare',
+      mom2_name: 'Aperitivo',    mom2_desc: 'Il tramonto si beve qui',
+      mom3_name: 'Cena',         mom3_desc: 'Sapori mediterranei sotto le stelle',
+      mom4_name: 'Night Party',  mom4_desc: 'Quando la musica diventa magia',
+      ev_eyebrow: 'Serate & eventi',
+      ev_title:   'La notte di Scalea inizia qui',
+      ev_desc:    'Ogni serata è un mondo a sé. Scegli la tua vibrazione.',
+      ev1_name: 'Serata Latina', ev1_desc: 'Movimento puro con i maestri',
+      ev2_name: 'Night Party',   ev2_desc: 'DJ live, dancefloor scatenato',
+      ev3_name: 'Oktoberfest',   ev3_desc: 'La festa bavarese sul mare',
+      ev4_name: 'Fiesta',        ev4_desc: 'Bollicine e energia spagnola',
+      ev5_name: 'Party Privato', ev5_desc: 'Su prenotazione esclusiva',
+      ev6_name: 'Live Music',    ev6_desc: 'Concerti acustici al tramonto',
+      ev_book:  'Prenota su WhatsApp',
+      spec_eyebrow: 'Il nostro menu',
+      spec_title:   'Specialità della casa',
+      spec1_name: 'Aperitivi signature', spec1_desc: 'Spritz vista mare, cocktail d\'autore con i migliori spirits selezionati',
+      spec2_name: 'Taglieri & sfizi',    spec2_desc: 'Salumi calabresi DOP, formaggi locali, bruschette e sfizi di terra e mare',
+      spec3_name: 'Cocktail della casa', spec3_desc: 'Mixology artigianale con agrumi calabresi, liquori locali e prodotti del territorio',
+      spec_cta: 'Chiedi il menu completo',
+      gal_eyebrow: 'Instagram',
+      gal_title:   'I nostri momenti',
+      gal_cta:      'Seguici su @ozbeachscalea',
+      gal_followers: '2.8K followers',
+      dove_eyebrow: 'Vieni a trovarci',
+      dove_title:   'Dove siamo',
+      dove_addr_label: 'Indirizzo',
+      dove_tel_label:  'Telefono / WhatsApp',
+      dove_hours_label: 'Orari',
+      hours_lun_gio: 'Lun – Gio',
+      hours_ven_sab: 'Ven – Sab',
+      hours_dom:     'Domenica',
+      hours_note:    '* Orari stagionali — confermare su WhatsApp',
+      footer_contatti: 'Contatti',
+      footer_orari:    'Orari',
+      footer_social:   'Social',
+      footer_prenota:  'Prenota un tavolo',
+      wa_tooltip: 'Scrivici su WhatsApp',
+    },
+    en: {
+      nav_momenti:    'The Venue',
+      nav_eventi:     'Events',
+      nav_specialita: 'Menu',
+      nav_gallery:    'Gallery',
+      nav_dove:       'Find us',
+      nav_cta:        'Book now',
+      hero_tagline:   'From brunch to after — sea view',
+      hero_sub:       'Eat well, drink better, dance hard',
+      hero_cta1:      'Book now',
+      hero_cta2:      'Discover more',
+      mom_eyebrow:    'The venue',
+      mom_title:      'One place, every moment',
+      mom_desc:       'From your first coffee with a sea view to the last cocktail under the stars. Every hour has its flavour.',
+      mom1_name: 'Brunch',       mom1_desc: 'Start the day with a sea view',
+      mom2_name: 'Aperitivo',    mom2_desc: 'The sunset is best sipped here',
+      mom3_name: 'Dinner',       mom3_desc: 'Mediterranean flavours under the stars',
+      mom4_name: 'Night Party',  mom4_desc: 'When music becomes magic',
+      ev_eyebrow: 'Events & nights',
+      ev_title:   "Scalea's night starts here",
+      ev_desc:    'Every evening is a world of its own. Find your vibe.',
+      ev1_name: 'Latin Night',   ev1_desc: 'Pure movement with the masters',
+      ev2_name: 'Night Party',   ev2_desc: 'Live DJ, wild dancefloor',
+      ev3_name: 'Oktoberfest',   ev3_desc: 'Bavarian party by the sea',
+      ev4_name: 'Fiesta',        ev4_desc: 'Bubbles and Spanish energy',
+      ev5_name: 'Private Party', ev5_desc: 'Exclusive, by reservation',
+      ev6_name: 'Live Music',    ev6_desc: 'Acoustic concerts at sunset',
+      ev_book:  'Book on WhatsApp',
+      spec_eyebrow: 'Our menu',
+      spec_title:   'House specialities',
+      spec1_name: 'Signature aperitifs', spec1_desc: 'Sea-view Spritz, bespoke cocktails with the finest selected spirits',
+      spec2_name: 'Boards & bites',      spec2_desc: 'DOP Calabrian cured meats, local cheeses, bruschette and sea-and-land bites',
+      spec3_name: 'House cocktails',     spec3_desc: 'Artisan mixology with Calabrian citrus, local liqueurs and regional ingredients',
+      spec_cta: 'Ask for the full menu',
+      gal_eyebrow: 'Instagram',
+      gal_title:   'Our moments',
+      gal_cta:      'Follow us @ozbeachscalea',
+      gal_followers: '2.8K followers',
+      dove_eyebrow: 'Come visit us',
+      dove_title:   'Find us',
+      dove_addr_label: 'Address',
+      dove_tel_label:  'Phone / WhatsApp',
+      dove_hours_label: 'Opening hours',
+      hours_lun_gio: 'Mon – Thu',
+      hours_ven_sab: 'Fri – Sat',
+      hours_dom:     'Sunday',
+      hours_note:    '* Seasonal hours — confirm via WhatsApp',
+      footer_contatti: 'Contact',
+      footer_orari:    'Hours',
+      footer_social:   'Social',
+      footer_prenota:  'Book a table',
+      wa_tooltip: 'Chat with us on WhatsApp',
+    }
+  };
+
+  let currentLang = 'it';
+
+  function setLang(lang) {
+    currentLang = lang;
+    const t = i18n[lang];
+
+    // Update all data-i18n elements
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) el.textContent = t[key];
+    });
+
+    // Update html lang attr
+    document.documentElement.lang = lang;
+
+    // Update title
+    document.title = lang === 'it'
+      ? "Oz Beach — Dal brunch all'after, vista mare | Scalea (CS)"
+      : "Oz Beach — From brunch to after, sea view | Scalea (CS)";
+
+    // Update lang buttons (both desktop and mobile pairs)
+    ['btn-it','btn-it-m'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('active', lang === 'it');
+    });
+    ['btn-en','btn-en-m'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('active', lang === 'en');
+    });
+  }
+
+  // ── Navbar scroll effect ──────────────────────
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // ── Mobile menu toggle ────────────────────────
+  function toggleMenu() {
+    const m = document.getElementById('mobile-menu');
+    m.classList.toggle('open');
+  }
+
+  // ── Hero parallax (subtle) ────────────────────
+  const heroWaves = document.getElementById('hero-waves');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (heroWaves && y < window.innerHeight) {
+      heroWaves.style.transform = `translateY(${y * 0.15}px)`;
+    }
+  }, { passive: true });
+
+
+  // ── Activate hero image if available ─────────
+  (function() {
+    var img = new Image();
+    img.onload = function() {
+      var hero = document.getElementById('hero');
+      if (hero) hero.classList.add('has-image');
+    };
+    img.src = 'assets/hero-bg.jpg';
+  })();
+
+  // ── AOS init ──────────────────────────────────
+  document.addEventListener('DOMContentLoaded', () => {
+    AOS.init({
+      duration: 700,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 60,
+    });
+  });
+</script>
+
+</body>
+</html>
