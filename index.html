@@ -9,6 +9,8 @@
   <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Preload hero image (WebP prioritario) -->
+  <link rel="preload" as="image" href="assets/hero-bg.webp" type="image/webp" fetchpriority="high" />
 
   <script>
     tailwind.config = {
@@ -60,7 +62,7 @@
           rgba(8,40,44,0.55) 70%,
           rgba(8,40,44,0.72) 100%
         ),
-        url('assets/hero-bg.jpg');
+        image-set(url('assets/hero-bg.webp') type('image/webp'), url('assets/hero-bg.jpg') type('image/jpeg'));
       background-size: cover;
       background-position: center 40%;
       animation: none;
@@ -102,12 +104,12 @@
     .glass { background: rgba(27,138,143,0.22); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(201,169,97,0.25); }
 
     /* ── Gallery images ── */
-    .gal-aperitivo  { background: url('assets/gallery/gal-aperitivo.jpg') center/cover no-repeat, linear-gradient(135deg, #1B8A8F 0%, #C9A961 100%); }
-    .gal-tagliere   { background: url('assets/gallery/gal-tagliere.jpg') center/cover no-repeat, linear-gradient(135deg, #0E5D63 0%, #2BA8AB 100%); }
-    .gal-cocktail   { background: url('assets/gallery/gal-cocktail.jpg') center/cover no-repeat, linear-gradient(160deg, #8B6914 0%, #1B8A8F 100%); }
-    .gal-lounge     { background: url('assets/gallery/gal-lounge.jpg') center/cover no-repeat, linear-gradient(135deg, #0A2A3F 0%, #C9A961 80%); }
-    .gal-dancefloor { background: url('assets/gallery/gal-dancefloor.jpg') center/cover no-repeat, linear-gradient(135deg, #2BA8AB 0%, #0E5D63 100%); }
-    .gal-bar        { background: url('assets/gallery/gal-bar.jpg') center/cover no-repeat, linear-gradient(160deg, #C9A961 0%, #0E5D63 100%); }
+    .gal-aperitivo  { background: image-set(url('assets/gallery/gal-aperitivo.webp') type('image/webp'), url('assets/gallery/gal-aperitivo.jpg') type('image/jpeg')) center/cover no-repeat, linear-gradient(135deg, #1B8A8F 0%, #C9A961 100%); }
+    .gal-tagliere   { background: image-set(url('assets/gallery/gal-tagliere.webp') type('image/webp'), url('assets/gallery/gal-tagliere.jpg') type('image/jpeg')) center/cover no-repeat, linear-gradient(135deg, #0E5D63 0%, #2BA8AB 100%); }
+    .gal-cocktail   { background: image-set(url('assets/gallery/gal-cocktail.webp') type('image/webp'), url('assets/gallery/gal-cocktail.jpg') type('image/jpeg')) center/cover no-repeat, linear-gradient(160deg, #8B6914 0%, #1B8A8F 100%); }
+    .gal-lounge     { background: image-set(url('assets/gallery/gal-lounge.webp') type('image/webp'), url('assets/gallery/gal-lounge.jpg') type('image/jpeg')) center/cover no-repeat, linear-gradient(135deg, #0A2A3F 0%, #C9A961 80%); }
+    .gal-dancefloor { background: image-set(url('assets/gallery/gal-dancefloor.webp') type('image/webp'), url('assets/gallery/gal-dancefloor.jpg') type('image/jpeg')) center/cover no-repeat, linear-gradient(135deg, #2BA8AB 0%, #0E5D63 100%); }
+    .gal-bar        { background: image-set(url('assets/gallery/gal-bar.webp') type('image/webp'), url('assets/gallery/gal-bar.jpg') type('image/jpeg')) center/cover no-repeat, linear-gradient(160deg, #C9A961 0%, #0E5D63 100%); }
 
     /* ── WhatsApp float ── */
     #wa-float { transition: transform 0.3s, box-shadow 0.3s; }
@@ -230,9 +232,10 @@
 ═══════════════════════════════════════════════ -->
 <section id="hero" class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20 pb-32 overflow-hidden">
 
-  <!-- Radial overlay -->
-  <div class="absolute inset-0 bg-radial-at-top from-black/20 to-transparent pointer-events-none"></div>
-  <div class="absolute inset-0" style="background:radial-gradient(ellipse at 50% 100%,rgba(201,169,97,0.12) 0%,transparent 70%);"></div>
+  <!-- Scrim overlay — garantisce leggibilità su qualsiasi foto -->
+  <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(180deg, rgba(8,40,44,0.55) 0%, rgba(8,40,44,0.35) 30%, rgba(8,40,44,0.50) 65%, rgba(8,40,44,0.75) 100%);"></div>
+  <!-- Alone dorato in basso -->
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 50% 110%, rgba(201,169,97,0.18) 0%, transparent 60%);"></div>
 
   <!-- Logo grande -->
   <div class="relative z-10 mb-8" data-aos="fade-down" data-aos-duration="800">
@@ -255,12 +258,13 @@
 
   <!-- Tagline animata -->
   <h1 id="hero-tagline" class="relative z-10 font-display text-cream text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-300 italic leading-tight mb-4"
-      style="text-shadow:0 4px 24px rgba(0,0,0,0.4);" data-aos="fade-up" data-aos-delay="200" data-aos-duration="900">
+      style="text-shadow: 0 2px 8px rgba(0,0,0,0.9), 0 6px 32px rgba(0,0,0,0.7), 0 1px 2px rgba(0,0,0,1);" data-aos="fade-up" data-aos-delay="200" data-aos-duration="900">
     <span data-i18n="hero_tagline">Dal brunch all'after — vista mare</span>
   </h1>
 
   <!-- Subtagline -->
-  <p class="relative z-10 font-body text-gold-light text-base sm:text-lg md:text-xl font-300 tracking-widest uppercase mb-10"
+  <p class="relative z-10 font-body text-base sm:text-lg md:text-xl font-400 tracking-widest uppercase mb-10"
+     style="color:#E2C97E; text-shadow: 0 2px 8px rgba(0,0,0,0.85), 0 4px 20px rgba(0,0,0,0.6);"
      data-aos="fade-up" data-aos-delay="400" data-aos-duration="800" data-i18n="hero_sub">
     Mangia bene, bevi meglio, balla forte
   </p>
@@ -278,7 +282,7 @@
       <span data-i18n="hero_cta1">Prenota ora</span>
     </a>
     <a href="#momenti"
-       class="flex items-center gap-2 border border-cream/50 hover:border-gold text-cream hover:text-gold font-body font-400 px-8 py-3.5 rounded-full text-base cursor-pointer transition-all duration-300"
+       class="flex items-center gap-2 border border-cream/80 hover:border-gold text-cream hover:text-gold font-body font-500 px-8 py-3.5 rounded-full text-base cursor-pointer transition-all duration-300" style="text-shadow:0 1px 6px rgba(0,0,0,0.7);"
        data-i18n="hero_cta2">
       Scopri di più
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -288,7 +292,7 @@
   </div>
 
   <!-- Location tag -->
-  <div class="relative z-10 mt-10 flex items-center gap-2 text-cream/60 font-body text-sm" data-aos="fade-up" data-aos-delay="800">
+  <div class="relative z-10 mt-10 flex items-center gap-2 font-body text-sm" style="color:rgba(245,239,224,0.9); text-shadow:0 1px 6px rgba(0,0,0,0.8);" data-aos="fade-up" data-aos-delay="800">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
     </svg>
@@ -314,7 +318,7 @@
     <div class="text-center mb-16" data-aos="fade-up">
       <p class="font-body text-gold text-xs tracking-widest uppercase mb-3" data-i18n="mom_eyebrow">Il locale</p>
       <h2 class="font-display text-cream text-4xl md:text-5xl italic section-title" data-i18n="mom_title">Un locale, mille momenti</h2>
-      <p class="font-body text-cream/60 text-base mt-5 max-w-xl mx-auto" data-i18n="mom_desc">Dal primo caffè con vista mare all'ultimo cocktail sotto le stelle. Ogni ora ha il suo sapore.</p>
+      <p class="font-body text-cream/85 text-base mt-5 max-w-xl mx-auto" data-i18n="mom_desc">Dal primo caffè con vista mare all'ultimo cocktail sotto le stelle. Ogni ora ha il suo sapore.</p>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -328,7 +332,7 @@
         </div>
         <div class="font-body text-gold text-xs font-600 tracking-widest uppercase mb-1">10:00 – 13:00</div>
         <h3 class="font-display text-cream text-2xl italic mb-2" data-i18n="mom1_name">Brunch</h3>
-        <p class="font-body text-cream/65 text-sm leading-relaxed" data-i18n="mom1_desc">Inizia la giornata con vista mare</p>
+        <p class="font-body text-cream/90 text-sm leading-relaxed" data-i18n="mom1_desc">Inizia la giornata con vista mare</p>
       </div>
 
       <!-- Aperitivo -->
@@ -340,7 +344,7 @@
         </div>
         <div class="font-body text-gold text-xs font-600 tracking-widest uppercase mb-1">18:00 – 20:30</div>
         <h3 class="font-display text-cream text-2xl italic mb-2" data-i18n="mom2_name">Aperitivo</h3>
-        <p class="font-body text-cream/65 text-sm leading-relaxed" data-i18n="mom2_desc">Il tramonto si beve qui</p>
+        <p class="font-body text-cream/90 text-sm leading-relaxed" data-i18n="mom2_desc">Il tramonto si beve qui</p>
       </div>
 
       <!-- Cena -->
@@ -352,7 +356,7 @@
         </div>
         <div class="font-body text-gold text-xs font-600 tracking-widest uppercase mb-1">20:00 – 23:00</div>
         <h3 class="font-display text-cream text-2xl italic mb-2" data-i18n="mom3_name">Cena</h3>
-        <p class="font-body text-cream/65 text-sm leading-relaxed" data-i18n="mom3_desc">Sapori mediterranei sotto le stelle</p>
+        <p class="font-body text-cream/90 text-sm leading-relaxed" data-i18n="mom3_desc">Sapori mediterranei sotto le stelle</p>
       </div>
 
       <!-- Night -->
@@ -364,7 +368,7 @@
         </div>
         <div class="font-body text-gold text-xs font-600 tracking-widest uppercase mb-1">23:00 – late</div>
         <h3 class="font-display text-cream text-2xl italic mb-2" data-i18n="mom4_name">Night Party</h3>
-        <p class="font-body text-cream/65 text-sm leading-relaxed" data-i18n="mom4_desc">Quando la musica diventa magia</p>
+        <p class="font-body text-cream/90 text-sm leading-relaxed" data-i18n="mom4_desc">Quando la musica diventa magia</p>
       </div>
 
     </div>
@@ -380,7 +384,7 @@
     <div class="text-center mb-16" data-aos="fade-up">
       <p class="font-body text-gold text-xs tracking-widest uppercase mb-3" data-i18n="ev_eyebrow">Serate & eventi</p>
       <h2 class="font-display text-cream text-4xl md:text-5xl italic section-title" data-i18n="ev_title">La notte di Scalea inizia qui</h2>
-      <p class="font-body text-cream/60 text-base mt-5 max-w-xl mx-auto" data-i18n="ev_desc">Ogni serata è un mondo a sé. Scegli la tua vibrazione.</p>
+      <p class="font-body text-cream/85 text-base mt-5 max-w-xl mx-auto" data-i18n="ev_desc">Ogni serata è un mondo a sé. Scegli la tua vibrazione.</p>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -394,7 +398,7 @@
           </svg>
         </div>
         <h3 class="font-display text-cream text-2xl italic mb-2 group-hover:text-gold transition-colors duration-300" data-i18n="ev1_name">Serata Latina</h3>
-        <p class="font-body text-cream/60 text-sm mb-5 leading-relaxed" data-i18n="ev1_desc">Movimento puro con i maestri</p>
+        <p class="font-body text-cream/85 text-sm mb-5 leading-relaxed" data-i18n="ev1_desc">Movimento puro con i maestri</p>
         <a href="https://wa.me/393807689551?text=Ciao%20Oz%20Beach,%20vorrei%20prenotare%20per%20la%20Serata%20Latina"
            target="_blank" rel="noopener"
            class="inline-flex items-center gap-2 border border-gold/40 hover:border-gold text-gold text-xs font-body font-600 px-4 py-2 rounded-full transition-all duration-200 cursor-pointer hover:bg-gold/10"
@@ -409,7 +413,7 @@
           </svg>
         </div>
         <h3 class="font-display text-cream text-2xl italic mb-2 group-hover:text-gold transition-colors duration-300" data-i18n="ev2_name">Night Party</h3>
-        <p class="font-body text-cream/60 text-sm mb-5 leading-relaxed" data-i18n="ev2_desc">DJ live, dancefloor scatenato</p>
+        <p class="font-body text-cream/85 text-sm mb-5 leading-relaxed" data-i18n="ev2_desc">DJ live, dancefloor scatenato</p>
         <a href="https://wa.me/393807689551?text=Ciao%20Oz%20Beach,%20vorrei%20prenotare%20per%20il%20Night%20Party"
            target="_blank" rel="noopener"
            class="inline-flex items-center gap-2 border border-gold/40 hover:border-gold text-gold text-xs font-body font-600 px-4 py-2 rounded-full transition-all duration-200 cursor-pointer hover:bg-gold/10"
@@ -424,7 +428,7 @@
           </svg>
         </div>
         <h3 class="font-display text-cream text-2xl italic mb-2 group-hover:text-gold transition-colors duration-300" data-i18n="ev3_name">Oktoberfest</h3>
-        <p class="font-body text-cream/60 text-sm mb-5 leading-relaxed" data-i18n="ev3_desc">La festa bavarese sul mare</p>
+        <p class="font-body text-cream/85 text-sm mb-5 leading-relaxed" data-i18n="ev3_desc">La festa bavarese sul mare</p>
         <a href="https://wa.me/393807689551?text=Ciao%20Oz%20Beach,%20vorrei%20prenotare%20per%20l%27Oktoberfest"
            target="_blank" rel="noopener"
            class="inline-flex items-center gap-2 border border-gold/40 hover:border-gold text-gold text-xs font-body font-600 px-4 py-2 rounded-full transition-all duration-200 cursor-pointer hover:bg-gold/10"
@@ -439,7 +443,7 @@
           </svg>
         </div>
         <h3 class="font-display text-cream text-2xl italic mb-2 group-hover:text-gold transition-colors duration-300" data-i18n="ev4_name">Fiesta</h3>
-        <p class="font-body text-cream/60 text-sm mb-5 leading-relaxed" data-i18n="ev4_desc">Bollicine e energia spagnola</p>
+        <p class="font-body text-cream/85 text-sm mb-5 leading-relaxed" data-i18n="ev4_desc">Bollicine e energia spagnola</p>
         <a href="https://wa.me/393807689551?text=Ciao%20Oz%20Beach,%20vorrei%20prenotare%20per%20la%20Fiesta"
            target="_blank" rel="noopener"
            class="inline-flex items-center gap-2 border border-gold/40 hover:border-gold text-gold text-xs font-body font-600 px-4 py-2 rounded-full transition-all duration-200 cursor-pointer hover:bg-gold/10"
@@ -454,7 +458,7 @@
           </svg>
         </div>
         <h3 class="font-display text-cream text-2xl italic mb-2 group-hover:text-gold transition-colors duration-300" data-i18n="ev5_name">Party Privato</h3>
-        <p class="font-body text-cream/60 text-sm mb-5 leading-relaxed" data-i18n="ev5_desc">Su prenotazione esclusiva</p>
+        <p class="font-body text-cream/85 text-sm mb-5 leading-relaxed" data-i18n="ev5_desc">Su prenotazione esclusiva</p>
         <a href="https://wa.me/393807689551?text=Ciao%20Oz%20Beach,%20vorrei%20info%20per%20un%20party%20privato"
            target="_blank" rel="noopener"
            class="inline-flex items-center gap-2 border border-gold/40 hover:border-gold text-gold text-xs font-body font-600 px-4 py-2 rounded-full transition-all duration-200 cursor-pointer hover:bg-gold/10"
@@ -469,7 +473,7 @@
           </svg>
         </div>
         <h3 class="font-display text-cream text-2xl italic mb-2 group-hover:text-gold transition-colors duration-300" data-i18n="ev6_name">Live Music</h3>
-        <p class="font-body text-cream/60 text-sm mb-5 leading-relaxed" data-i18n="ev6_desc">Concerti acustici al tramonto</p>
+        <p class="font-body text-cream/85 text-sm mb-5 leading-relaxed" data-i18n="ev6_desc">Concerti acustici al tramonto</p>
         <a href="https://wa.me/393807689551?text=Ciao%20Oz%20Beach,%20vorrei%20info%20sui%20concerti%20live"
            target="_blank" rel="noopener"
            class="inline-flex items-center gap-2 border border-gold/40 hover:border-gold text-gold text-xs font-body font-600 px-4 py-2 rounded-full transition-all duration-200 cursor-pointer hover:bg-gold/10"
@@ -501,7 +505,7 @@
           </svg>
         </div>
         <h3 class="font-display text-gold text-2xl italic mb-3" data-i18n="spec1_name">Aperitivi signature</h3>
-        <p class="font-body text-cream/65 text-sm leading-relaxed" data-i18n="spec1_desc">Spritz vista mare, cocktail d'autore con i migliori spirits selezionati</p>
+        <p class="font-body text-cream/90 text-sm leading-relaxed" data-i18n="spec1_desc">Spritz vista mare, cocktail d'autore con i migliori spirits selezionati</p>
       </div>
 
       <!-- Taglieri -->
@@ -513,7 +517,7 @@
           </svg>
         </div>
         <h3 class="font-display text-gold text-2xl italic mb-3" data-i18n="spec2_name">Taglieri & sfizi</h3>
-        <p class="font-body text-cream/65 text-sm leading-relaxed" data-i18n="spec2_desc">Salumi calabresi DOP, formaggi locali, bruschette e sfizi di terra e mare</p>
+        <p class="font-body text-cream/90 text-sm leading-relaxed" data-i18n="spec2_desc">Salumi calabresi DOP, formaggi locali, bruschette e sfizi di terra e mare</p>
       </div>
 
       <!-- Cocktail -->
@@ -524,7 +528,7 @@
           </svg>
         </div>
         <h3 class="font-display text-gold text-2xl italic mb-3" data-i18n="spec3_name">Cocktail della casa</h3>
-        <p class="font-body text-cream/65 text-sm leading-relaxed" data-i18n="spec3_desc">Mixology artigianale con agrumi calabresi, liquori locali e prodotti del territorio</p>
+        <p class="font-body text-cream/90 text-sm leading-relaxed" data-i18n="spec3_desc">Mixology artigianale con agrumi calabresi, liquori locali e prodotti del territorio</p>
       </div>
 
     </div>
@@ -603,7 +607,7 @@
           <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
         </svg>
         <span data-i18n="gal_cta">Seguici su @ozbeachscalea</span>
-        <span class="text-cream/40 text-xs" data-i18n="gal_followers">2.8K followers</span>
+        <span class="text-cream/90 text-xs" data-i18n="gal_followers">2.8K followers</span>
       </a>
     </div>
   </div>
@@ -679,11 +683,11 @@
             <div class="w-full">
               <div class="font-body text-gold text-xs tracking-widest uppercase mb-2" data-i18n="dove_hours_label">Orari</div>
               <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm font-body">
-                <span class="text-cream/60" data-i18n="hours_lun_gio">Lun – Gio</span><span class="text-cream">10:00 – 01:00</span>
-                <span class="text-cream/60" data-i18n="hours_ven_sab">Ven – Sab</span><span class="text-cream">10:00 – 03:00</span>
-                <span class="text-cream/60" data-i18n="hours_dom">Domenica</span><span class="text-cream">10:00 – 01:00</span>
+                <span class="text-cream/85" data-i18n="hours_lun_gio">Lun – Gio</span><span class="text-cream">10:00 – 01:00</span>
+                <span class="text-cream/85" data-i18n="hours_ven_sab">Ven – Sab</span><span class="text-cream">10:00 – 03:00</span>
+                <span class="text-cream/85" data-i18n="hours_dom">Domenica</span><span class="text-cream">10:00 – 01:00</span>
               </div>
-              <p class="text-cream/40 text-xs mt-2 italic" data-i18n="hours_note">* Orari stagionali — confermare su WhatsApp</p>
+              <p class="text-cream/90 text-xs mt-2 italic" data-i18n="hours_note">* Orari stagionali — confermare su WhatsApp</p>
             </div>
           </div>
         </div>
@@ -700,7 +704,7 @@
             <div>
               <div class="font-body text-gold text-xs tracking-widest uppercase mb-0.5">Instagram</div>
               <span class="font-body text-cream text-sm group-hover:text-gold transition-colors duration-300">@ozbeachscalea</span>
-              <span class="text-cream/40 text-xs ml-2">2.8K</span>
+              <span class="text-cream/90 text-xs ml-2">2.8K</span>
             </div>
           </div>
         </a>
@@ -726,7 +730,7 @@
         <text x="80" y="103" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="14" font-weight="600" fill="#E2C97E" letter-spacing="8">BEACH</text>
         <path d="M38 118 Q57 110 80 118 Q103 126 122 118" stroke="#C9A961" stroke-width="1.2" fill="none" opacity="0.5"/>
       </svg>
-      <p class="font-display text-cream/60 italic text-base" data-i18n="hero_tagline">Dal brunch all'after — vista mare</p>
+      <p class="font-display text-cream/85 italic text-base" data-i18n="hero_tagline">Dal brunch all'after — vista mare</p>
     </div>
 
     <!-- 3 colonne -->
@@ -735,7 +739,7 @@
       <!-- Contatti -->
       <div>
         <h4 class="font-body text-gold text-xs tracking-widest uppercase mb-5" data-i18n="footer_contatti">Contatti</h4>
-        <ul class="space-y-3 font-body text-cream/65 text-sm">
+        <ul class="space-y-3 font-body text-cream/90 text-sm">
           <li class="flex items-center gap-2">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
             Lungomare di Scalea (CS), Calabria
@@ -754,19 +758,19 @@
       <!-- Orari -->
       <div>
         <h4 class="font-body text-gold text-xs tracking-widest uppercase mb-5" data-i18n="footer_orari">Orari</h4>
-        <ul class="space-y-2 font-body text-cream/65 text-sm">
+        <ul class="space-y-2 font-body text-cream/90 text-sm">
           <li class="flex justify-between"><span data-i18n="hours_lun_gio">Lun – Gio</span><span>10:00 – 01:00</span></li>
           <li class="flex justify-between"><span data-i18n="hours_ven_sab">Ven – Sab</span><span>10:00 – 03:00</span></li>
           <li class="flex justify-between"><span data-i18n="hours_dom">Domenica</span><span>10:00 – 01:00</span></li>
         </ul>
-        <p class="text-cream/35 text-xs mt-3 italic" data-i18n="hours_note">* Orari stagionali</p>
+        <p class="text-cream/85 text-xs mt-3 italic" data-i18n="hours_note">* Orari stagionali</p>
       </div>
 
       <!-- Social -->
       <div>
         <h4 class="font-body text-gold text-xs tracking-widest uppercase mb-5" data-i18n="footer_social">Social</h4>
         <a href="https://instagram.com/ozbeachscalea" target="_blank" rel="noopener"
-           class="inline-flex items-center gap-3 text-cream/65 hover:text-gold font-body text-sm transition-colors duration-200 cursor-pointer mb-3">
+           class="inline-flex items-center gap-3 text-cream/90 hover:text-gold font-body text-sm transition-colors duration-200 cursor-pointer mb-3">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
           </svg>
@@ -783,9 +787,9 @@
     </div>
 
     <!-- Copyright -->
-    <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-cream/35 text-xs font-body">
+    <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-cream/85 text-xs font-body">
       <span>© 2025 Oz Beach — Scalea, Calabria</span>
-      <span>Sito demo realizzato da <a href="#" class="text-gold/60 hover:text-gold transition-colors cursor-pointer">ViktoriaAgency</a></span>
+      <span>Sito demo realizzato da <a href="#" class="text-gold/85 hover:text-gold transition-colors cursor-pointer">ViktoriaAgency</a></span>
     </div>
 
   </div>
@@ -980,14 +984,23 @@
   }, { passive: true });
 
 
-  // ── Activate hero image if available ─────────
+  // ── Activate hero image: WebP → JPEG fallback ──
   (function() {
-    var img = new Image();
-    img.onload = function() {
-      var hero = document.getElementById('hero');
-      if (hero) hero.classList.add('has-image');
-    };
-    img.src = 'assets/hero-bg.jpg';
+    function tryLoad(src, onOk, onFail) {
+      var i = new Image();
+      i.onload = onOk; i.onerror = onFail; i.src = src;
+    }
+    var hero = document.getElementById('hero');
+    if (!hero) return;
+    tryLoad('assets/hero-bg.webp',
+      function() { hero.classList.add('has-image'); },
+      function() {
+        tryLoad('assets/hero-bg.jpg',
+          function() { hero.classList.add('has-image'); },
+          function() {}
+        );
+      }
+    );
   })();
 
   // ── AOS init ──────────────────────────────────
